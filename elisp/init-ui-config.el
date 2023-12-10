@@ -54,7 +54,7 @@
           ("->" . 8594)
           ("<=" . 8804)
           (">=" . 8805))))
-(add-hook 'prog-mode-hook 'add-pretty-lambda)
+;; (add-hook 'prog-mode-hook 'add-pretty-lambda)
 (add-hook 'org-mode-hook 'add-pretty-lambda)
 ;; -PreSym
 
