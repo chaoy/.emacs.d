@@ -191,22 +191,9 @@ If you experience freezing, decrease this.  If you experience stuttering, increa
 ;; Office
 (require 'init-org)
 
-;; Multimedia
-(require 'init-eaf)
-
 ;; Internet
 
-(require 'init-erc)
-
-(require 'init-mu4e)
-
 (require 'init-tramp)
-
-(require 'init-leetcode)
-
-(require 'init-debbugs)
-
-(require 'init-hackernews)
 
 (require 'init-eww)
 

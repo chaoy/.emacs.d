@@ -94,7 +94,7 @@
 ;; -DisTimeBat
 
 ;; PixelScrollPrecMode
-(when (version<= "29.1" emacs-version)
+(when (and (display-graphic-p) (version<= "29.1" emacs-version))
   (pixel-scroll-precision-mode 1))
 ;; -PixelScrollPrecMode
 
