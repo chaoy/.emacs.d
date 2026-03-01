@@ -206,6 +206,12 @@ If you experience freezing, decrease this.  If you experience stuttering, increa
   (load-file (expand-file-name "init-private.el" user-emacs-directory)))
 ;; -InitPrivate
 
+;; Server
+(require 'server)
+(unless (server-running-p)
+  (server-start))
+;; -Server
+
 (provide 'init)
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; init.el ends here
