@@ -62,7 +62,7 @@
 
 ;; EmigoPac
 (use-package emigo
-  :straight (:host github :repo "MatthewZMD/emigo" :files ("*"))
+  :straight (:host github :repo "MatthewZMD/emigo" :files ("*") :build (:not compile))  ; suppress upstream byte-compile warnings
   :config
   (setq emigo-model "openrouter/deepseek/deepseek-chat-v3-0324")
   (setq emigo-base-url "https://openrouter.ai/api/v1")
