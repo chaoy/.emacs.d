@@ -145,7 +145,7 @@ If you experience freezing, decrease this.  If you experience stuttering, increa
 
 (require 'init-dashboard)
 
-(require 'init-fonts)
+;; (require 'init-fonts)
 
 (require 'init-scroll)
 
