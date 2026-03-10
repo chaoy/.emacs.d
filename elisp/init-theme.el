@@ -58,6 +58,7 @@
 
 ;; DoomModeline
 (use-package doom-modeline
+  :defer 0.1  ; Defer loading by 0.1 seconds for faster startup
   :custom
   ;; Don't compact font caches during GC. Windows Laggy Issue
   (inhibit-compacting-font-caches t)
