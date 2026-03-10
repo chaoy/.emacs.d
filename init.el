@@ -187,16 +187,16 @@ If you experience freezing, decrease this.  If you experience stuttering, increa
 
 (require 'init-python)
 
-(require 'init-haskell)
+;; (require 'init-haskell)
 
-(require 'init-ess)
+;; (require 'init-ess)
 
-(require 'init-latex)
+;; (require 'init-latex)
 
 (require 'init-buildsystem)
 
 ;; Web Development
-(require 'init-webdev)
+;; (require 'init-webdev)
 
 ;; Office
 (require 'init-org)
@@ -206,24 +206,24 @@ If you experience freezing, decrease this.  If you experience stuttering, increa
 ;; Internet
 ;; (require 'init-eaf)
 
-(require 'init-erc)
+;; (require 'init-erc)
 
 ;; (require 'init-mu4e)
 
 (require 'init-tramp)
 
-(require 'init-leetcode)
+;; (require 'init-leetcode)
 
-(require 'init-debbugs)
+;; (require 'init-debbugs)
 
-(require 'init-hackernews)
+;; (require 'init-hackernews)
 
 (require 'init-eww)
 
 ;; Miscellaneous
-(require 'init-chinese)
+;; (require 'init-chinese)
 
-(require 'init-games)
+;; (require 'init-games)
 
 (require 'init-epaint)
 
