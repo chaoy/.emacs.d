@@ -104,136 +104,174 @@ If you experience freezing, decrease this.  If you experience stuttering, increa
 
 (require 'init-const)
 
+;; OptionalModules
+;; Load private config first to get list of disabled modules
+(defvar my-disabled-modules nil
+  "List of modules to skip at startup. Defined in init-private.el if it exists.")
+
+(when (file-exists-p (expand-file-name "init-private.el" user-emacs-directory))
+  (load-file (expand-file-name "init-private.el" user-emacs-directory)))
+
+;; Helper function to conditionally load modules
+(defun my-load-module (module)
+  "Load MODULE unless it's in my-disabled-modules list."
+  (if (memq module my-disabled-modules)
+      (progn
+        ;; Auto-generate enable function for disabled module
+        (let* ((module-name (symbol-name module))
+               (short-name (replace-regexp-in-string "^init-" "" module-name))
+               (enable-fn-name (intern (concat "my/enable-" short-name)))
+               (enable-fn-doc (format "Load %s module on-demand." module-name)))
+          (unless (fboundp enable-fn-name)
+            (defalias enable-fn-name
+              `(lambda ()
+                 ,enable-fn-doc
+                 (interactive)
+                 (require ',module)
+                 (message "%s loaded!" ,module-name))))))
+    ;; Not in disabled list, load normally
+    (require module)))
+
+;; Convenience function to load all disabled modules at once
+(defun my/enable-all-optional ()
+  "Load all currently disabled modules."
+  (interactive)
+  (if my-disabled-modules
+      (progn
+        (dolist (module my-disabled-modules)
+          (require module))
+        (message "Loaded %d optional modules: %s"
+                 (length my-disabled-modules)
+                 (mapconcat #'symbol-name my-disabled-modules ", ")))
+    (message "No disabled modules configured.")))
+;; -OptionalModules
+
 ;; Packages
 
 ;; Package Management
 (require 'init-package)
 
 ;; Global Functionalities
-(require 'init-global-config)
+(my-load-module 'init-global-config)
 
-(require 'init-func)
+(my-load-module 'init-func)
 
-(require 'init-search)
+(my-load-module 'init-search)
 
-(require 'init-crux)
+(my-load-module 'init-crux)
 
-(require 'init-avy)
+(my-load-module 'init-avy)
 
-(require 'init-winner)
+(my-load-module 'init-winner)
 
-(require 'init-which-key)
+(my-load-module 'init-which-key)
 
-(require 'init-popup-kill-ring)
+(my-load-module 'init-popup-kill-ring)
 
-(require 'init-undo-tree)
+(my-load-module 'init-undo-tree)
 
-(require 'init-discover-my-major)
+(my-load-module 'init-discover-my-major)
 
-(require 'init-ace-window)
+(my-load-module 'init-ace-window)
 
-(require 'init-shell)
+(my-load-module 'init-shell)
 
-(require 'init-dired)
+(my-load-module 'init-dired)
 
-(require 'init-buffer)
+(my-load-module 'init-buffer)
 
 ;; UI Enhancements
-(require 'init-ui-config)
+(my-load-module 'init-ui-config)
 
-(require 'init-theme)
+(my-load-module 'init-theme)
 
-(require 'init-dashboard)
+(my-load-module 'init-dashboard)
 
-;; (require 'init-fonts)
+;; (my-load-module 'init-fonts)  ; Keep commented - not needed by default
 
-(require 'init-scroll)
+(my-load-module 'init-scroll)
 
 ;; General Programming
-(require 'init-magit)
+(my-load-module 'init-magit)
 
-(require 'init-projectile)
+(my-load-module 'init-projectile)
 
-(require 'init-yasnippet)
+(my-load-module 'init-yasnippet)
 
-(require 'init-syntax)
+(my-load-module 'init-syntax)
 
-(require 'init-dumb-jump)
+(my-load-module 'init-dumb-jump)
 
-(require 'init-parens)
+(my-load-module 'init-parens)
 
-(require 'init-indent)
+(my-load-module 'init-indent)
 
-(require 'init-quickrun)
+(my-load-module 'init-quickrun)
 
-(require 'init-format)
+(my-load-module 'init-format)
 
-(require 'init-comment)
+(my-load-module 'init-comment)
 
-(require 'init-edit)
+(my-load-module 'init-edit)
 
-(require 'init-header)
+(my-load-module 'init-header)
 
-(require 'init-ein)
+(my-load-module 'init-ein)
 
-(require 'init-lsp)
+(my-load-module 'init-lsp)
 
-(require 'init-company)
+(my-load-module 'init-company)
 
 ;; Programming
-(require 'init-java)
+(my-load-module 'init-java)
 
-(require 'init-cc)
+(my-load-module 'init-cc)
 
-(require 'init-python)
+(my-load-module 'init-python)
 
-;; (require 'init-haskell)
+(my-load-module 'init-haskell)
 
-;; (require 'init-ess)
+(my-load-module 'init-ess)
 
-;; (require 'init-latex)
+(my-load-module 'init-latex)
 
-(require 'init-buildsystem)
+(my-load-module 'init-buildsystem)
 
 ;; Web Development
-;; (require 'init-webdev)
+(my-load-module 'init-webdev)
 
 ;; Office
-(require 'init-org)
+(my-load-module 'init-org)
 
-(require 'init-pdf)
+(my-load-module 'init-pdf)
 
 ;; Internet
-;; (require 'init-eaf)
+;; (my-load-module 'init-eaf)  ; Keep commented - has external dependencies
 
-;; (require 'init-erc)
+(my-load-module 'init-erc)
 
-;; (require 'init-mu4e)
+;; (my-load-module 'init-mu4e)  ; Keep commented - requires mu/mu4e installation
 
-(require 'init-tramp)
+(my-load-module 'init-tramp)
 
-;; (require 'init-leetcode)
+(my-load-module 'init-leetcode)
 
-;; (require 'init-debbugs)
+(my-load-module 'init-debbugs)
 
-;; (require 'init-hackernews)
+(my-load-module 'init-hackernews)
 
-(require 'init-eww)
+(my-load-module 'init-eww)
 
 ;; Miscellaneous
-;; (require 'init-chinese)
+(my-load-module 'init-chinese)
 
-;; (require 'init-games)
+(my-load-module 'init-games)
 
-(require 'init-epaint)
+(my-load-module 'init-epaint)
 
-(require 'init-zone)
+(my-load-module 'init-zone)
 
-;; InitPrivate
-;; Load init-private.el if it exists
-(when (file-exists-p (expand-file-name "init-private.el" user-emacs-directory))
-  (load-file (expand-file-name "init-private.el" user-emacs-directory)))
-;; -InitPrivate
+;; Note: init-private.el is already loaded earlier (before OptionalModules section)
 
 (provide 'init)
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
