@@ -70,8 +70,7 @@
   :custom-face
   (dashboard-banner-logo-title ((t (:family "Love LetterTW" :height 123))))
   :config
-  (dashboard-modify-heading-icons '((recents . "file-text")
-                                    (bookmarks . "book")))
+  ;; Don't modify heading icons - use dashboard defaults
   (dashboard-setup-startup-hook)
   ;; Open Dashboard function
   (defun open-dashboard ()
