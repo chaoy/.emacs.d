@@ -135,10 +135,44 @@ These are loaded automatically via load-path updates.
 
 **Theme**: Configured in `elisp/init-theme.el` (uses Doom themes by default).
 
+## Optional Module System
+
+This configuration includes a flexible system for disabling modules at startup while keeping them available on-demand.
+
+**Configuration**: Edit `init-private.el` and modify the `my-disabled-modules` list:
+
+```elisp
+(setq my-disabled-modules
+      '(init-haskell      ; Disable Haskell at startup
+        init-latex        ; Disable LaTeX at startup
+        init-games        ; Disable games at startup
+        ;; Add any init-* module here
+        ))
+```
+
+**Usage**: Disabled modules auto-generate `my/enable-<name>` commands:
+- `M-x my/enable-haskell` - Load Haskell environment
+- `M-x my/enable-latex` - Load LaTeX environment
+- `M-x my/enable-games` - Load games
+- `M-x my/enable-all-optional` - Load all disabled modules at once
+
+**How it works**:
+- `init.el` calls `(my-load-module 'init-xxx)` for all modules
+- If module is in `my-disabled-modules`, it's skipped and an enable function is created
+- If module is NOT in the list, it loads normally at startup
+- No code changes needed - just edit the list
+
+**Benefits**:
+- Faster startup by skipping unused modules
+- Keep packages installed but not loaded
+- Enable features only when needed
+- User-friendly configuration
+
 ## Important Notes
 
 - User info is set in `init-const.el` - update `user-full-name` and `user-mail-address`
 - Custom variables saved to `custom-set-variables.el`, not `init.el`
 - Backup files stored in `.backup/` directory
 - The extensive README.org/README.md contains detailed documentation for every configuration aspect
+- `init-private.el` is gitignored - perfect for personal customizations
 - This is a living configuration - modules can be enabled/disabled as needed
